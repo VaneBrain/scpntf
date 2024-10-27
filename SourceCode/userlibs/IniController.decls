@@ -1,9 +1,9 @@
-; IniControler - A part of BlitzToolBox
-; Write & Read ini file.
-; v1.05 2022.10.28
+; IniController - A part of BlitzToolbox
+; Reading & writing INI files for Blitz3D. Customize strict file path edition for SCP: Nine-Tailed Fox.
+; v1.081 2024.9.20
 ; https://github.com/ZiYueCommentary/BlitzToolbox
 
-.lib "IniControler.dll"
+.lib "IniController.dll"
 
 IniClearBuffer(path$):"_IniClearBuffer@4"
 IniClearAllBuffer():"_IniClearAllBuffer@0"
@@ -19,7 +19,10 @@ IniRemoveBufferKey(path$, section$, key$):"_IniRemoveBufferKey@12"
 IniRemoveBufferSection(path$, section$):"_IniRemoveBufferSection@8"
 IniSetExportBufferValue(buffer%, section$, key$, value$):"_IniSetExportBufferValue@16"
 
-; they have default parameters so you need include "IniControler.bb"
+; Custom for SCP: Nine-Tailed Fox.
+FindSCP294Drink_$(file$, drink$):"_FindSCP294Drink@8"
+
+; they have default parameters so you need include "IniController.bb"
 IniWriteBuffer_(path$, clearPrevious%):"_IniWriteBuffer@8"
 IniGetString_$(path$, section$, key$, defaultValue$, allowBuffer%):"_IniGetString@20"
 IniGetInt_%(path$, section$, key$, defaultValue%, allowBuffer%):"_IniGetInt@20"
@@ -42,29 +45,3 @@ IniRemoveKey_(path$, section$, key$, updateBuffer%):"_IniRemoveKey@16"
 IniRemoveSection_(path$, section$, updateBuffer%):"_IniRemoveSection@12"
 IniExportIni_(path$, ini$, isMin%, allowBuffer%):"_IniExportIni@16"
 IniBufferExportIni_(path$, ini$, isMin%):"_IniBufferExportIni@12"
-
-; Header File :DDD
-.lib " "
-
-IniWriteBuffer(path$, clearPrevious%)
-IniGetString$(path$, section$, key$, defaultValue$, allowBuffer%)
-IniGetInt%(path$, section$, key$, defaultValue%, allowBuffer%)
-IniGetFloat#(path$, section$, key$, defaultValue#, allowBuffer%)
-IniGetBufferString$(path$, section$, key$, defaultValue$)
-IniGetBufferInt%(path$, section$, key$, defaultValue%)
-IniGetBufferFloat#(path$, section$, key$, defaultValue#)
-IniWriteString(path$, section$, key$, value$, updateBuffer%)
-IniWriteInt(path$, section$, key$, value%, updateBuffer%)
-IniWriteFloat(path$, section$, key$, value#, updateBuffer%)
-IniSectionExist%(path$, section$, allowBuffer%)
-IniKeyExist%(path$, section$, key$, allowBuffer%)
-IniExportJson(path$, json$, isMin%, stringOnly%, allowBuffer%)
-IniBufferExportJson(path$, json$, isMin%, stringOnly%)
-IniExportHtml(path$, html$, isMin%, isList%, allowBuffer%)
-IniBufferExportHtml(path$, html$, isMin%, isList%)
-IniExportXml(path$, xml$, isMin%, allowBuffer%)
-IniBufferExportXml(path$, xml$, isMin%)
-IniRemoveKey(path$, section$, key$, updateBuffer%)
-IniRemoveSection(path$, section$, updateBuffer%)
-IniExportIni(path$, ini$, isMin%, allowBuffer%)
-IniBufferExportIni(path$, ini$, isMin%)
